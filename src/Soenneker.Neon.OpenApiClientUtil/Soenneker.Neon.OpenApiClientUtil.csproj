@@ -45,6 +45,6 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Neon.HttpClients" Version="11.0.191" />
-        <PackageReference Include="Soenneker.Neon.OpenApiClient" Version="11.0.135" />
+        <PackageReference Include="Soenneker.Neon.OpenApiClient" Version="11.0.136" />
     </ItemGroup>
 </Project>
