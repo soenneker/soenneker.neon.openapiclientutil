@@ -14,6 +14,7 @@ namespace Soenneker.Neon.OpenApiClientUtil;
 /// <inheritdoc cref="INeonOpenApiClientUtil" />
 public sealed class NeonOpenApiClientUtil : INeonOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<NeonOpenApiClient> _client;
 
     public NeonOpenApiClientUtil(INeonOpenApiHttpClient httpClientUtil)
@@ -23,7 +24,7 @@ public sealed class NeonOpenApiClientUtil : INeonOpenApiClientUtil
             var clientProvider = (INeonOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new NeonOpenApiClient(requestAdapter);
         });
